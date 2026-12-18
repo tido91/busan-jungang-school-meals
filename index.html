@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E🍚%3C/text%3E%3C/svg%3E">
+  <title>오늘 뭐 나와? · 부산중앙고등학교</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="icons.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div class="brand"><button class="brand-icon" id="logo-refresh" type="button" aria-label="새로고침하고 아이콘을 원래 자리로 돌리기">↻</button> 오늘 뭐 나와?</div><span class="school-badge">부산중앙고등학교</span></header>
+  <main>
+    <section class="intro"><span class="eyebrow">BUSAN JUNGANG HIGH SCHOOL</span><h1>오늘의 작은 즐거움,<br>우리 학교 급식<span class="orange">.</span></h1><p>메뉴 고민은 잠깐 내려놓고, 오늘의 식단을 만나보세요.</p><button class="hero-food food-toy" type="button" aria-label="밥 아이콘 움직이기" title="클릭하면 통통! 새로고침하면 제자리로 돌아와요."><span>🍚</span></button></section>
+    <section class="board" aria-label="급식 식단">
+      <div class="board-head"><div><span class="eyebrow orange">DAILY MENU</span><h2 id="date-title">오늘의 식단</h2></div><button id="refresh" class="refresh" type="button">↻ 새로고침</button></div>
+      <div class="date-controls"><button id="previous" class="arrow" type="button" aria-label="전날">←</button><label for="date">날짜 선택</label><input type="date" id="date" required><button id="next" class="arrow" type="button" aria-label="다음 날">→</button><button id="today" type="button" class="today">오늘</button></div>
+      <div class="week" id="week" aria-label="이번 주 날짜"></div>
+      <div id="status" role="status" aria-live="polite">학교 정보를 확인하고 있어요.</div>
+      <div id="meals" class="meals" aria-busy="true"></div>
+      <div class="board-foot"><span><span class="dot"></span> 나이스 공식 급식 정보</span><span id="updated">새로고침으로 최신 식단 확인</span></div>
+    </section>
+    <section class="allergy-guide" aria-labelledby="allergy-heading">
+      <h3 id="allergy-heading">알레르기 식품 번호 안내</h3>
+      <p>음식 옆 숫자를 아래 표와 비교해 보세요. 예를 들어 (1.2.6)은 난류·우유·밀을 뜻해요.</p>
+      <table><caption>알레르기 유발 식품의 번호와 이름</caption><thead><tr><th scope="col">번호</th><th scope="col">식품 이름</th><th scope="col">번호</th><th scope="col">식품 이름</th></tr></thead><tbody>
+        <tr><th scope="row">1</th><td>난류(가금류)</td><th scope="row">11</th><td>복숭아</td></tr>
+        <tr><th scope="row">2</th><td>우유</td><th scope="row">12</th><td>토마토</td></tr>
+        <tr><th scope="row">3</th><td>메밀</td><th scope="row">13</th><td>아황산류</td></tr>
+        <tr><th scope="row">4</th><td>땅콩</td><th scope="row">14</th><td>호두</td></tr>
+        <tr><th scope="row">5</th><td>대두</td><th scope="row">15</th><td>닭고기</td></tr>
+        <tr><th scope="row">6</th><td>밀</td><th scope="row">16</th><td>쇠고기</td></tr>
+        <tr><th scope="row">7</th><td>고등어</td><th scope="row">17</th><td>오징어</td></tr>
+        <tr><th scope="row">8</th><td>게</td><th scope="row">18</th><td>조개류(굴·전복·홍합 포함)</td></tr>
+        <tr><th scope="row">9</th><td>새우</td><th scope="row">19</th><td>잣</td></tr>
+        <tr><th scope="row">10</th><td>돼지고기</td><td colspan="2"></td></tr>
+      </tbody></table>
+    </section>
+    <section class="notes"><div class="note-icon" aria-hidden="true">ⓘ</div><div><h3>식단 확인 시 주의사항</h3><p>학교에서 등록한 식단이 기준이므로, 현장 변경 사항의 즉시 반영 여부는 학교의 데이터 갱신에 달려 있어요.</p></div></section>
+    <details class="settings"><summary>데이터 연결 설정</summary><p>기본적으로 인증키 없이 공식 API의 샘플 조회를 사용합니다(최대 5건). 선택 입력한 개인 키는 이 탭의 메모리에서만 사용하며, 나이스 공식 API로 직접 전송됩니다. 키는 브라우저 개발자 도구에서 확인할 수 있으므로 공유용 비밀키를 입력하지 마세요. 입력란을 비우고 적용하면 사용 중인 키도 해제됩니다.</p><form id="key-form"><label for="api-key">개인 나이스 API 인증키 (선택)</label><div class="key-row"><input id="api-key" type="password" autocomplete="off" placeholder="개인 인증키 입력 (선택)"><button type="submit">적용</button></div></form><a href="https://open.neis.go.kr/portal/guide/apiGuidePage.do" target="_blank" rel="noopener noreferrer">나이스 API 이용 안내 ↗</a></details>
+  </main>
+  <footer><span class="brand-small">오늘 뭐 나와?</span><span>부산중앙고등학교 학생들을 위한 한 끼의 기록</span><a href="https://open.neis.go.kr" target="_blank" rel="noopener noreferrer">Data by NEIS ↗</a></footer>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Local credentials and private configuration
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*
+.aws/
+.codex/
+.agents/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
